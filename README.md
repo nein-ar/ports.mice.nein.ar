@@ -6,12 +6,17 @@ look, `config.toml` the site.
 
 ## Build and deploy
 
+    git clone --recurse-submodules https://github.com/nein-ar/ports.mice.nein.ar
     git clone https://github.com/xplshn/MICE checkout
     go run . --config config.toml
     npx wrangler@4 deploy
 
-`--ports DIR` points it at another tree. Until portsMaster's `core` is on its
-master branch, `go.mod` takes it from `../portsMaster/core`.
+`--ports DIR` points it at another tree. The engine is the `portsMaster`
+submodule: `go.mod` builds `portsMaster/core` from it.
+
+GitHub Actions does the same on every push to master. It needs two secrets:
+`MICE_TOKEN`, a token that reads xplshn/MICE, and `CLOUDFLARE_API_TOKEN`, which
+may deploy the worker of this site.
 
 ## Build data
 
