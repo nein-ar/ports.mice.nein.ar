@@ -1,0 +1,19 @@
+<div class="top-bar">
+			<a href="https://nein.ar/" class="bar-mark">mice</a>
+			<a href="{{ href .Page.Path "/index.html" }}" class="bar-here">ports</a>
+			<a href="https://nein.ar/">nein.ar</a>
+			<a href="https://go.nein.ar/">go</a>
+			<a href="https://man.nein.ar/">man</a>
+			<a href="{{ href .Page.Path "/feed.xml" }}">rss</a>
+			<button type="button" class="bar-end" popovertarget="keys">keys</button>
+			<button type="button" id="theme-button" title="change theme (C)" hidden></button>
+		</div>
+		<div id="keys" popover class="window">
+			<h2 data-icon="bolt">keys</h2>
+			<dl>
+				<dt><kbd>/</kbd></dt><dd>search</dd>
+				<dt><kbd>C</kbd></dt><dd>next theme</dd>
+				<dt><kbd>?</kbd></dt><dd>these keys</dd>
+				<dt><kbd>Esc</kbd></dt><dd>close</dd>
+			</dl>
+		</div>

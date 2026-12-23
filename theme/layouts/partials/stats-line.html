@@ -1,0 +1,5 @@
+{{ $s := .Site.Data.site }}<span><strong>{{ $s.total_ports }}</strong> ports</span>
+		<span><strong>{{ len $s.categories }}</strong> categories</span>
+		<span><strong>{{ $s.updated_this_week }}</strong> updated this week</span>
+		<span><strong>{{ $s.total_commits }}</strong> commits</span>
+		<span class="nav-hint">last update {{ date "2006-01-02 15:04" $s.last_update }} UTC</span>

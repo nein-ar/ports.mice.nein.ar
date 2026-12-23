@@ -1,0 +1,2 @@
+{{ with .Site.Data.site.builds }}<p class="text-meta build-note">fat is a fat binary: one static file for every kernel of a machine. <code>spc</code> takes a build of its own kernel first, then the fat one. <code>dtr</code> does not make fat archives yet.</p>
+{{ with .machines }}<p class="text-meta build-note">times are of whole builds on {{ join ", " . }}: the compiler, how one core scores warm and cool, and how many compiles run at once, as <code>dtr bench</code> says it.</p>{{ end }}{{ end }}

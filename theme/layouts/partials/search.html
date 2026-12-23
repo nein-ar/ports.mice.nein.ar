@@ -1,0 +1,20 @@
+<form class="search-box" action="{{ href .Page.Path "/search/index.html" }}" method="GET">
+	<input type="text" name="q" placeholder="search ports..."/>
+	<select name="cat">
+		<option value="">all categories</option>
+		{{ with .Site.Data.site }}
+		{{ range .categories }}
+		<option value="{{ .name }}">{{ .name }}</option>
+		{{ end }}
+		{{ end }}
+	</select>
+	<select name="is">
+		<option value="">any state</option>
+		<option value="built">built</option>
+		<option value="unbuilt">not built</option>
+		<option value="broken">broken</option>
+		<option value="unmaintained">unmaintained</option>
+		<option value="updated">updated this week</option>
+	</select>
+	<input type="submit" value="search"/>
+</form>

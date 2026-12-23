@@ -1,0 +1,3 @@
+name = "mice"
+extends = "base"
+description = "WLDE, the MICE desktop, as a web page"

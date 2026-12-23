@@ -1,0 +1,68 @@
+{{ $site := .Site.Data.site }}
+<div class="desk">
+	<aside>
+		<section class="window">
+			<h2 data-icon="bolt">quick links</h2>
+			<ul class="rows">
+				<li><a href="{{ href .Page.Path "/search/index.html?q=is:updated" }}">updated this week <span>{{ $site.updated_this_week }}</span></a></li>
+				<li><a href="{{ href .Page.Path "/search/index.html?q=is:unmaintained" }}">unmaintained <span>{{ $site.unmaintained_count }}</span></a></li>
+				<li><a href="{{ href .Page.Path "/search/index.html?q=*" }}">every port <span>{{ $site.total_ports }}</span></a></li>
+				<li><a href="{{ href .Page.Path "/stats/index.html" }}">statistics</a></li>
+				<li><a href="{{ href .Page.Path "/feed.xml" }}">rss feed</a></li>
+			</ul>
+		</section>
+		<section class="window">
+			<h2 data-icon="download">build health</h2>
+			<ul class="rows">
+				{{ range $site.builds.targets }}
+				<li><a href="{{ href $.Page.Path "/builds/index.html" }}">{{ .label }} <span>{{ .built }}/{{ $site.total_ports }}</span></a>
+					<div class="dist-bar-bg"><div class="dist-bar-fill" style="width: {{ .percent }}%"></div></div></li>
+				{{ end }}
+			</ul>
+		</section>
+		<section class="window">
+			<h2 data-icon="package">tree</h2>
+			<dl>
+				{{ with index .Site.Data.commits 0 }}<dt>head</dt><dd><code>{{ printf "%.7s" .hash }}</code></dd>{{ end }}
+				<dt>ports</dt><dd>{{ $site.total_ports }} in {{ len $site.categories }} categories</dd>
+				<dt>recipes</dt><dd>{{ $site.total_recipe_lines }} lines</dd>
+				<dt>as of</dt><dd>{{ date "2006-01-02 15:04" $site.last_update }} UTC</dd>
+			</dl>
+		</section>
+		<section class="window">
+			<h2 data-icon="window">elsewhere</h2>
+			<ul class="rows">
+				<li><a href="https://nein.ar/">nein.ar</a></li>
+				<li><a href="https://go.nein.ar/">go.nein.ar</a></li>
+				<li><a href="https://man.nein.ar/">man.nein.ar</a></li>
+				<li><a href="http://cat-v.org/">cat-v.org</a></li>
+				<li><a href="https://suckless.org/">suckless.org</a></li>
+				<li><a href="https://musl.libc.org/">musl.libc.org</a></li>
+			</ul>
+		</section>
+	</aside>
+	<div>
+		<section class="window focused">
+			<h2 data-icon="clock">recent port updates <a href="{{ href .Page.Path "/search/index.html?q=*" }}">all ports</a></h2>
+			{{ template "partials/ports-table.html" (dict "root" . "keys" $site.recent "class" "recent-updates" "category" true "ago" true "titles" (list "port" "version" "category" "description" "updated")) }}
+		</section>
+		<section class="window">
+			<h2 data-icon="alert">failing builds <a href="{{ href .Page.Path "/builds/index.html" }}">build matrix</a></h2>
+			{{ if $site.builds.failing }}
+			{{ template "partials/ports-table.html" (dict "root" . "keys" $site.builds.failing "class" "recent-updates" "category" true "ago" true "titles" (list "port" "version" "category" "description" "updated")) }}
+			{{ else }}
+			<p class="empty">{{ if $site.builds.success_only }}no broken ports. failed builds are not recorded yet.{{ else }}nothing is failing.{{ end }}</p>
+			{{ end }}
+		</section>
+		<section class="window">
+			<h2 data-icon="folder">categories</h2>
+			{{ template "partials/category-grid.html" . }}
+		</section>
+		<section class="window">
+			<h2 data-icon="list">recent commits <a href="{{ href .Page.Path "/commits/index.html" }}">full log</a></h2>
+			{{ range first 6 .Site.Data.commits }}
+			{{ template "partials/commit-entry.html" (dict "commit" . "site" $.Site) }}
+			{{ end }}
+		</section>
+	</div>
+</div>

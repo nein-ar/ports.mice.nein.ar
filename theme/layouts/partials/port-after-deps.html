@@ -1,0 +1,10 @@
+{{ with .port.required_by }}
+		<div class="section-header mt-30">required by</div>
+		<ul class="dep-list">
+			{{ range . }}
+			{{ with index $.ports.by_key . }}
+			<li class="dep-item"><a href="{{ href $.page.Path (printf "/ports/%s/%s/index.html" .category .name) }}">{{ .name }}</a></li>
+			{{ end }}
+			{{ end }}
+		</ul>
+		{{ end }}

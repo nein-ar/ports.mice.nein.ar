@@ -1,0 +1,14 @@
+name = "ports-mice"
+# the login has several accounts and only this one holds the nein.ar zone
+account_id = "ef059ba201f55556c268ca5aed4e4a25"
+compatibility_date = "2026-12-01"
+workers_dev = true
+preview_urls = false
+
+[assets]
+# what the generator wrote
+directory = "./public"
+
+[[routes]]
+pattern = "ports.mice.nein.ar"
+custom_domain = true

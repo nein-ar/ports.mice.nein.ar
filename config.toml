@@ -1,0 +1,27 @@
+title = "mice ports"
+header_title = "mice ports"
+description = "the ports tree of MICE"
+subtitle = "the ports tree of MICE, a unix-like system built from source"
+domain = "ports.mice.nein.ar"
+source_code_url = "https://github.com/xplshn/MICE"
+footer_text = "mice ports"
+
+# a checkout of MICE, the ports directory of it
+ports_path = "checkout/ports"
+assets_dir = ""
+favicon = "assets/favicon.png"
+# written by scripts/builds.sh from a build machine
+ci_status = "builds.txt"
+# the triples of docs/TARGETS.txt without the vendor, mice is the fat one. the first speaks for a port
+targets = ["x86_64-linux-musl", "x86_64-freebsd15.1-musl", "x86_64-mice", "aarch64-linux-musl", "aarch64-mice"]
+build_reference = "linux"
+feed = true
+
+nav_links = [
+	{ text = "ports", url = "/index.html" },
+	{ text = "categories", url = "/categories/index.html" },
+	{ text = "commits", url = "/commits/index.html" },
+	{ text = "build matrix", url = "/builds/index.html" },
+	{ text = "search", url = "/search/index.html" },
+	{ text = "statistics", url = "/stats/index.html" },
+]
