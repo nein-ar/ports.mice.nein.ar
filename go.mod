@@ -14,5 +14,5 @@ require (
 	lukechampine.com/blake3 v1.5.3 // indirect
 )
 
-// until the core module is pushed
-replace github.com/nein-ar/portsMaster/core => ../portsMaster/core
+// the engine is the portsMaster submodule
+replace github.com/nein-ar/portsMaster/core => ./portsMaster/core
