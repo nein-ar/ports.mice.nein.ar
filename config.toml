@@ -10,7 +10,8 @@ footer_text = "mice ports"
 ports_path = "checkout/ports"
 assets_dir = ""
 favicon = "assets/favicon.png"
-# written by scripts/builds.sh from a build machine
+# what was built, how long it took and what it installs, taken from a build machine and committed here:
+# sh scripts/builds.sh POOL TIMES... > builds.txt (the pool of MICE and the times files dtr keeps)
 ci_status = "builds.txt"
 # the triples of docs/TARGETS.txt without the vendor, mice is the fat one. the first speaks for a port
 targets = ["x86_64-linux-musl", "x86_64-freebsd15.1-musl", "x86_64-mice", "aarch64-linux-musl", "aarch64-mice"]

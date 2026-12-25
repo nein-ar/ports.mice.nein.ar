@@ -1,7 +1,6 @@
 package mice
 
 import (
-	"io/fs"
 	"strings"
 
 	"github.com/nein-ar/portsMaster/core"
@@ -10,15 +9,14 @@ import (
 
 const themeName = "mice"
 
-// Distro describes MICE. The program carries its look.
-func Distro(theme fs.FS) *core.Distro {
+// Distro describes MICE
+func Distro() *core.Distro {
 	return &core.Distro{
 		Reader: reader{},
 		Builds: builds,
 		// dtr times only the builds that went well
 		SuccessOnly: true,
 		Target:      target,
-		Themes:      map[string]fs.FS{themeName: theme},
 		Defaults: func(c *config.Config) {
 			c.Theme = themeName
 		},

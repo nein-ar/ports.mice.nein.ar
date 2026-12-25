@@ -1,8 +1,7 @@
-/public/
-/content/
-/data/
-/.cache/
-/mice/ports/
-/checkout/
-/ports.mice.nein.ar
-/.wrangler/
+.cache/
+public/
+checkout/
+content/
+data/
+dejot.git/
+.wrangler/

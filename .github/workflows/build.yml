@@ -4,44 +4,153 @@ on:
   push:
     branches: [ master ]
 
+  schedule:
+    - cron: '0,30 * * * *'
+
   workflow_dispatch:
+    inputs:
+      skip_restore_cache:
+        description: "Do not restore cache"
+        type: boolean
+        default: false
+
+      skip_save_cache:
+        description: "Do not save cache"
+        type: boolean
+        default: false
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: deploy-${{ github.ref }}
   cancel-in-progress: true
 
+env:
+  GO_VERSION: "1.26.1"
+  CACHE_VERSION: v9
+
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-26.04
 
     steps:
       - uses: actions/checkout@v7
         with:
-          submodules: recursive
+          fetch-depth: 0
+          submodules: false
 
-      - name: Update the engine to its upstream master
-        run: git submodule update --remote --init --recursive portsMaster
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+      - name: Sync submodules
+        run: |
+          set -eu
+
+          git submodule update --init --recursive --force
+
+          git submodule foreach --recursive '
+            set -eu
+
+            remote=origin
+
+            branch=$(git config -f "$toplevel/.gitmodules" "submodule.$name.branch" || true)
+
+            git fetch --prune "$remote"
+
+            if [ -n "$branch" ]; then
+              target="$remote/$branch"
+            else
+              head=$(git remote show "$remote" | sed -n "s/.*HEAD branch: //p")
+              target="$remote/$head"
+            fi
+
+            git checkout -f
+            git reset --hard "$target"
+            git clean -fdx
+          '
+
+          if git status --porcelain | grep '^ M '; then
+            git add .
+            git commit -m "submodule: sync to upstream"
+            git push origin master
+          fi
 
       - name: Setup Go
         uses: actions/setup-go@v7
         with:
-          go-version-file: go.mod
+          go-version: ${{ env.GO_VERSION }}
           cache: false
 
-      - name: Fetch the ports tree of MICE
+      - name: Restore Go cache
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.skip_restore_cache != true }}
+        uses: actions/cache/restore@v6
+        with:
+          lookup-only: false
+          path: |
+            ~/.cache/go-build
+            ~/go/pkg/mod
+          key: |
+            go-${{ env.CACHE_VERSION }}-${{ runner.os }}-${{ env.GO_VERSION }}-${{ hashFiles('**/go.sum') }}-${{ github.run_id }}
+          restore-keys: |
+            go-${{ env.CACHE_VERSION }}-${{ runner.os }}-${{ env.GO_VERSION }}-${{ hashFiles('**/go.sum') }}-
+            go-${{ env.CACHE_VERSION }}-${{ runner.os }}-${{ env.GO_VERSION }}-
+            go-${{ env.CACHE_VERSION }}-${{ runner.os }}-
+
+      - name: Restore SSG and ports cache
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.skip_restore_cache != true }}
+        uses: actions/cache/restore@v6
+        with:
+          lookup-only: false
+          path: |
+            .cache
+            content
+            data
+          key: |
+            ssg-${{ env.CACHE_VERSION }}-${{ runner.os }}-${{ github.run_id }}
+          restore-keys: |
+            ssg-${{ env.CACHE_VERSION }}-${{ runner.os }}-
+
+      # MICE_TOKEN reads xplshn/MICE, which is private. the checkout is made each
+      # run and never cached, the commits page needs its whole history
+      - name: Fetch ports repo
         env:
           GH_TOKEN: ${{ secrets.MICE_TOKEN }}
-        run: gh repo clone xplshn/MICE checkout -- --depth 1
+        run: gh repo clone xplshn/MICE checkout
 
       - name: Generate site
-        run: go run . --config config.toml
+        run: |
+          set -eu
 
+          go run . --config config.toml
+
+      # CLOUDFLARE_API_TOKEN may deploy the worker wrangler.toml names
       - name: Deploy
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           WRANGLER_SEND_METRICS: "false"
           WRANGLER_HIDE_BANNER: "true"
         run: npx --yes wrangler@4 deploy
+
+      - name: Save Go cache
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.skip_save_cache != true }}
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            ~/.cache/go-build
+            ~/go/pkg/mod
+          key: |
+            go-${{ env.CACHE_VERSION }}-${{ runner.os }}-${{ env.GO_VERSION }}-${{ hashFiles('**/go.sum') }}-${{ github.run_id }}
+
+      - name: Save SSG and ports cache
+        if: ${{ github.event_name != 'workflow_dispatch' || inputs.skip_save_cache != true }}
+        uses: actions/cache/save@v6
+        with:
+          path: |
+            .cache
+            content
+            data
+          key: |
+            ssg-${{ env.CACHE_VERSION }}-${{ runner.os }}-${{ github.run_id }}
