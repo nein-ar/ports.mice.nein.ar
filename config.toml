@@ -13,6 +13,8 @@ favicon = "assets/favicon.png"
 # what was built, how long it took and what it installs, taken from a build machine and committed here:
 # sh scripts/builds.sh POOL TIMES... > builds.txt (the pool of MICE and the times files dtr keeps)
 ci_status = "builds.txt"
+# one folder a release with the PACKAGES file it published, which the workflow downloads
+releases_path = "releases"
 # the triples of docs/TARGETS.txt without the vendor, mice is the fat one. the first speaks for a port
 targets = ["x86_64-linux-musl", "x86_64-freebsd15.1-musl", "x86_64-mice", "aarch64-linux-musl", "aarch64-mice"]
 build_reference = "linux"
@@ -23,6 +25,7 @@ nav_links = [
 	{ text = "categories", url = "/categories/index.html" },
 	{ text = "commits", url = "/commits/index.html" },
 	{ text = "build matrix", url = "/builds/index.html" },
+	{ text = "releases", url = "/releases/index.html" },
 	{ text = "search", url = "/search/index.html" },
 	{ text = "statistics", url = "/stats/index.html" },
 ]

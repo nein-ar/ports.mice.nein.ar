@@ -120,6 +120,19 @@ jobs:
           GH_TOKEN: ${{ secrets.MICE_TOKEN }}
         run: gh repo clone xplshn/MICE checkout
 
+      # the releases that list their packages, for the release pages
+      - name: Fetch releases
+        env:
+          GH_TOKEN: ${{ secrets.MICE_TOKEN }}
+        run: |
+          set -eu
+
+          tags=$(gh api --paginate repos/xplshn/MICE/releases \
+            --jq '.[] | select(.draft | not) | select(any(.assets[]; .name == "PACKAGES")) | .tag_name')
+          for tag in $tags; do
+            gh release download "$tag" --repo xplshn/MICE --pattern PACKAGES --dir "releases/$tag"
+          done
+
       - name: Generate site
         run: |
           set -eu

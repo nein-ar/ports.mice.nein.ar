@@ -12,8 +12,9 @@ const themeName = "mice"
 // Distro describes MICE
 func Distro() *core.Distro {
 	return &core.Distro{
-		Reader: reader{},
-		Builds: builds,
+		Reader:   reader{},
+		Builds:   builds,
+		Releases: releases,
 		// dtr times only the builds that went well
 		SuccessOnly: true,
 		Target:      target,
