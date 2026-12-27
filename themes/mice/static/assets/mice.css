@@ -1,6 +1,5 @@
 /* the look of wlde: its five themes, 1px rules, no radius, no shadow */
 
-@font-face { font-family: picon; src: url("picon.woff2") format("woff2"); }
 
 :root, [data-theme="original-light"] {
   --bg: #ffffff;
@@ -101,9 +100,6 @@ body {
 a { color: var(--link, var(--accent)); text-decoration: none; }
 a:hover { color: var(--accent2); text-decoration: underline; }
 :focus-visible { outline: 1px solid var(--accent); outline-offset: -1px; }
-.picon, .picon-compose { font-family: picon; }
-.picon-child { font-family: monospace; font-size: 0.5rem; }
-.picon-compose { text-decoration: none; }
 kbd { font: inherit; border: 1px solid var(--border2); background: var(--bg); padding: 0 0.3rem; }
 input, select, button {
 	font: inherit;

@@ -12,6 +12,7 @@ func TestRead(t *testing.T) {
 id = mesa
 comment = "statically \"linked\"" # a comment
 license = MIT
+upstream = "https://x.org/v${VERSION}/m-$VERSION-${VERSION//./_}-${UNSET}.tar.xz"
 deps {
     link {
         llvm = library
@@ -30,6 +31,9 @@ wayland.old = -
 	}
 	if p.Version != "26.1" || p.Release != "3" || p.Summary != `statically "linked"` || p.Title != "" {
 		t.Fatalf("port: %+v", p)
+	}
+	if p.Homepage != "https://x.org/v26.1/m-26.1-26_1-${UNSET}.tar.xz" {
+		t.Fatalf("upstream: %s", p.Homepage)
 	}
 	want := []model.Dependency{{Name: "llvm", Kind: model.DepLink, What: "library"}, {Name: "libudev-zero", Kind: model.DepLink, What: "library", Use: "gl"}}
 	if len(p.Deps) != 2 || p.Deps[0] != want[0] || p.Deps[1] != want[1] {

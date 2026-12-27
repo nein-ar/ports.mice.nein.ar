@@ -52,6 +52,10 @@ func (reader) Read(p *model.Port) error {
 		if err != nil {
 			return fmt.Errorf("%s: %w", manifest, err)
 		}
+		// a manifest names the variables of its recipe, in upstream above all
+		for i := range statements {
+			statements[i].value = expand(statements[i].value, vars)
+		}
 		describe(p, statements)
 	}
 
@@ -136,15 +140,23 @@ func shellVars(text string) map[string]string {
 	return vars
 }
 
-var reference = regexp.MustCompile(`\$\{?([A-Z_]+)\}?`)
+// $NAME, ${NAME} and ${NAME/a/b} or ${NAME//a/b} with a and b as written
+var reference = regexp.MustCompile(`\$(?:([A-Z_]+)|\{([A-Z_]+)(?:(//?)([^/}]*)/([^}]*))?\})`)
 
 // expand puts in the variables already set and leaves the others as written
 func expand(value string, vars map[string]string) string {
 	return reference.ReplaceAllStringFunc(value, func(ref string) string {
-		if v, ok := vars[reference.FindStringSubmatch(ref)[1]]; ok {
-			return v
+		m := reference.FindStringSubmatch(ref)
+		v, ok := vars[m[1]+m[2]]
+		switch {
+		case !ok:
+			return ref
+		case m[3] == "//":
+			return strings.ReplaceAll(v, m[4], m[5])
+		case m[3] == "/":
+			return strings.Replace(v, m[4], m[5], 1)
 		}
-		return ref
+		return v
 	})
 }
 

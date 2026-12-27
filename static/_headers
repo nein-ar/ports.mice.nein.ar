@@ -1,0 +1,6 @@
+# the icon font of the nein.ar sites of MICE. they are one site to a browser, so
+# one address is downloaded once for all of them. scripts/font.sh names it by its
+# sum, which is why it can be kept for ever
+/fonts/*
+  Access-Control-Allow-Origin: *
+  Cache-Control: public, max-age=31536000, immutable

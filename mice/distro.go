@@ -15,6 +15,7 @@ func Distro() *core.Distro {
 		Reader:   reader{},
 		Builds:   builds,
 		Releases: releases,
+		Icons:    map[string]string{"appma": "package", "ndmake.sh": "hammer"},
 		// dtr times only the builds that went well
 		SuccessOnly: true,
 		Target:      target,
