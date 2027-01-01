@@ -20,6 +20,21 @@ const (
 	portsDir    = "ports/"
 )
 
+// archiveTarget names what NAME+VERSION@TRIPLE-HASH was built for, as the matrix does. the triple of an archive has
+// a vendor and no version of its system, and the libc is musl everywhere
+func archiveTarget(archive string) string {
+	_, rest, ok := strings.Cut(archive, "@")
+	hash := strings.LastIndexByte(rest, '-')
+	if !ok || hash < 0 {
+		return ""
+	}
+	f := strings.Split(rest[:hash], "-")
+	if len(f) < 3 {
+		return rest[:hash]
+	}
+	return f[0] + "-" + f[2] + "-musl"
+}
+
 // releases reads DIR/TAG/PACKAGES for every release, newest first. the files of
 // each recipe are those the commit of the release had, which the checkout the
 // ports are read from knows
@@ -127,7 +142,7 @@ func release(file, ports string, trees map[string][]string) (*model.Release, err
 				case "version":
 					p.Version = s.value
 				case "archive":
-					p.Archive = s.value
+					p.Archive, p.Target = s.value, archiveTarget(s.value)
 				case "port":
 					p.Port = s.value
 				case "layer":

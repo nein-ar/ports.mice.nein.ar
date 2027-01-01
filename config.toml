@@ -15,8 +15,9 @@ favicon = "assets/favicon.png"
 ci_status = "builds.txt"
 # one folder a release with the PACKAGES file it published, which the workflow downloads
 releases_path = "releases"
-# the triples of docs/TARGETS.txt without the vendor, mice is the fat one. the first speaks for a port
-targets = ["x86_64-linux-musl", "x86_64-freebsd15.1-musl", "x86_64-mice", "aarch64-linux-musl", "aarch64-mice"]
+# the triples of docs/TARGETS.txt without the vendor and the version of the system, which an archive name does not
+# have. mice is the fat one. the first speaks for a port
+targets = ["x86_64-linux-musl", "x86_64-freebsd-musl", "x86_64-mice", "aarch64-linux-musl", "aarch64-mice"]
 build_reference = "linux"
 feed = true
 

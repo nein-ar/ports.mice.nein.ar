@@ -48,6 +48,7 @@ image."a+0.iso" {
 	kernel = "linux"
 	sha256 = "ab"
 	packages."aruu".version = "1-2"
+	packages."aruu".archive = "aruu+1-2@x86_64-unknown-freebsd-0123.spc.c99dfs"
 	packages."aruu".port = "ports/base/aruu"
 	packages."aruu".layer = "kernel/linux/ports/base/aruu"
 	packages."aruu".installed = 1
@@ -68,6 +69,10 @@ image."a+0.iso" {
 	p := img.Packages[0]
 	if p.Port != "base/aruu" || !p.Installed || p.Version != "1-2" || p.Recipe != "https://h/r/tree/"+commit+"/ports/base/aruu" {
 		t.Fatalf("package: %+v", p)
+	}
+	if p.Target != "x86_64-freebsd-musl" || archiveTarget("f+1@all-01.spc.c99dfs") != "all" ||
+		archiveTarget("f+1@x86_64-pc-linux-musl-01.spc.c99dfs") != "x86_64-linux-musl" {
+		t.Fatalf("target: %q", p.Target)
 	}
 	var names []string
 	for _, f := range p.Files {
